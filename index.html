@@ -1,0 +1,155 @@
+<!doctype html>
+<!--
+    Uncross the Lines — unofficial JavaScript/SVG adaptation of Planarity (2005).
+    Original game: John Tantalo. Original concept: Mary Radcliffe.
+    Original website: https://planarity.net/
+    Adaptation source: https://github.com/evvadim/uncross-the-lines
+    Adaptation, 2026. Not affiliated with the original authors.
+    Adapted with permission from John Tantalo. Version 1.0.0.
+    The HTML5 adaptation is released under the MIT License; the original SWF is not included.
+
+MIT License
+
+Copyright (c) 2026 Vadim (HTML5 adaptation)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Uncross the Lines</title><style>
+:root{color-scheme:light;--board:#f3f5f7;--panel:#e9edf1;--surface:#f9fafb;--text:#344356;--muted:#607084;--border:#d0d8e1;--button-hover:#dfe6ee;--edge:#65758a;--node:#3877c9;--neighbor:#173f80;--focus:#dc654b;--backdrop:#24334866}
+:root[data-theme="dark"]{color-scheme:dark;--board:#202832;--panel:#19212b;--surface:#2a3542;--text:#e0e7ef;--muted:#a6b5c6;--border:#394858;--button-hover:#354457;--edge:#8999ad;--node:#72aaf2;--neighbor:#d4e6ff;--focus:#f5a078;--backdrop:#10151dcc}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:var(--board);color:var(--text);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;background:var(--board);user-select:none;-webkit-user-select:none}svg{width:100%;height:0;min-width:0;min-height:0;flex:1 1 0;display:block;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}line{stroke:var(--edge);stroke-width:1.6;pointer-events:none;stroke-linecap:round}circle{fill:var(--node);pointer-events:none}.toolbar{flex:0 0 auto;padding:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:clamp(11px,2vw,14px);color:var(--muted);background:var(--panel);border-top:1px solid var(--border)}button{font:inherit;font-weight:500;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.65em .9em;cursor:pointer;transition:background .15s}button:hover{background:var(--button-hover)}button:focus-visible{outline:2px solid var(--node);outline-offset:2px}.stats{margin-left:auto;white-space:pre-line;font-variant-numeric:tabular-nums;line-height:1.6}dialog{border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);text-align:center;padding:24px;max-width:90%;font:inherit;box-shadow:0 12px 40px #0002}dialog::backdrop{background:var(--backdrop)}dialog h2{font-size:20px;font-weight:600}dialog button{margin:10px 5px 0}.theme-control{display:flex;align-items:center;gap:6px;white-space:nowrap}.theme-control select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.55em;min-width:0}
+@media (orientation:landscape){main{flex-direction:row}svg{width:0;height:100%}.toolbar{order:-1;flex-direction:column;align-items:stretch;flex-wrap:nowrap;overflow-y:auto;font-size:clamp(11px,1.5vw,14px);border-top:0;border-right:1px solid var(--border)}.stats{margin:8px 0 0;padding:8px 2px;border-top:1px solid var(--border)}.theme-control{margin-top:auto;justify-content:space-between}}
+
+.board-wrap{position:relative;flex:1 1 0;min-width:0;min-height:0;overflow:hidden}.board-wrap svg{width:100%;height:100%}.board-wrap.paused svg{filter:blur(8px);opacity:.48;pointer-events:none}.pause-cover{position:absolute;inset:0;display:grid;place-items:center;background:var(--backdrop);z-index:1}.pause-cover[hidden]{display:none}.pause-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;box-shadow:0 12px 40px #0002}.pause-card h2{margin:0 0 16px;font-size:20px;font-weight:600}dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.about-info{max-width:340px;line-height:1.55}.about-info p{margin:12px 0}.about-info a{color:var(--node)}.about-info .muted{color:var(--muted);font-size:12px}
+.recent-mark{pointer-events:none;animation:recent-fade 1250ms linear both}.recent-mark line{stroke:var(--focus)}.recent-mark circle{fill:var(--neighbor)}.recent-mark circle.selected{fill:var(--focus)}
+@keyframes recent-fade{0%,80%{opacity:1}100%{opacity:0}}
+</style><main><div class="board-wrap" id="board-wrap"><svg id="board" aria-label="Drag vertices until no lines cross"><g id="scene"><g id="edges"></g><g id="recent"></g><g id="nodes"></g><g id="recent-nodes"></g></g></svg><div id="pause-cover" class="pause-cover" hidden><div class="pause-card"><h2>Game paused</h2><button id="resume">Resume</button></div></div></div><div class="toolbar"><button id="shuffle">Shuffle</button><button id="pause">Pause</button><button id="quit">Quit</button><button id="records">High Scores</button><button id="reset">Reset Progress</button><button id="about">About</button><span class="stats" id="stats"></span><label class="theme-control">Theme <select id="theme" aria-label="Color theme"><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div><dialog id="modal"><h2 id="heading"></h2><div id="details"></div><button id="continue">Continue</button><button id="cancel" hidden>Cancel</button></dialog></main><script>
+'use strict';
+const $=id=>document.getElementById(id), svg=$('board'), ns='http://www.w3.org/2000/svg';
+const themeMedia=matchMedia('(prefers-color-scheme: dark)');
+let theme='system';try{const saved=localStorage.getItem('uncross-theme');if(['system','light','dark'].includes(saved))theme=saved}catch{}
+function applyTheme(){document.documentElement.dataset.theme=theme==='system'?(themeMedia.matches?'dark':'light'):theme;$('theme').value=theme}
+$('theme').addEventListener('change',()=>{theme=$('theme').value;try{localStorage.setItem('uncross-theme',theme)}catch{}applyTheme()});
+if(themeMedia.addEventListener)themeMedia.addEventListener('change',applyTheme);else themeMedia.addListener(applyTheme);applyTheme();
+let W=0,H=0,pristine=true;
+const margin=6, hitRadius=15, edgeHitRadius=6, zoomFactor=2.5;
+let zoom=1, anchor={x:0,y:0}, cursor=null, spaceHeld=false;
+const scene=$('scene');
+function circleLayout(){const r=Math.max(0,Math.min(W,H)/2-20);vertices.forEach((v,i)=>{const a=i*2*Math.PI/vertices.length;v.x=W/2+r*Math.cos(a);v.y=H/2+r*Math.sin(a);});}
+function resizeBoard(){const r=svg.getBoundingClientRect();const w=r.width,h=r.height;if(w<=2*margin||h<=2*margin|| (w===W&&h===H))return; if(W&&H){for(const v of vertices){v.x=margin+(v.x-margin)*(w-2*margin)/(W-2*margin);v.y=margin+(v.y-margin)*(h-2*margin)/(H-2*margin);}} setZoom(false);spaceHeld=false;cursor=null;if(drag){const id=drag.id;drag=null;if(svg.hasPointerCapture(id))svg.releasePointerCapture(id);}hover=-1;clearGlow();W=w;H=h;if(pristine)circleLayout();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);draw();}
+const progressKey='uncross-progress';
+function loadProgress(){try{const p=JSON.parse(localStorage.getItem(progressKey));if(p&&Number.isSafeInteger(p.level)&&p.level>=1&&Number.isFinite(p.score)&&p.score>=0)return p}catch{}return {level:0,score:0}}
+let progress=loadProgress();
+function saveProgress(){try{localStorage.setItem(progressKey,JSON.stringify(progress))}catch{}}
+let level=progress.level+1,score=progress.score,vertices=[],edges=[],drag=null,hover=-1,active=true;
+const idleLimit=30000;
+let elapsed=0,runningSince=null,lastActivity=0,idleTimer=0,paused=false;
+function stopClock(now=performance.now()){
+    clearTimeout(idleTimer);idleTimer=0;
+    if(runningSince!==null){elapsed+=Math.max(0,Math.min(now,lastActivity+idleLimit)-runningSince);runningSince=null;}
+}
+function scheduleIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(runningSince===null)return;if(performance.now()-lastActivity>=idleLimit)pauseGame();else scheduleIdle()},Math.max(0,lastActivity+idleLimit-performance.now()))}
+function syncClock(){
+    const blocked=!active||paused||document.hidden||!document.hasFocus()||$('modal').open;
+    if(blocked)stopClock();else if(runningSince===null){runningSince=lastActivity=performance.now();scheduleIdle()}
+    $('board-wrap').classList.toggle('paused',paused&&active);
+    $('pause-cover').hidden=!(paused&&active);
+    $('pause').textContent=paused?'Resume':'Pause';
+    $('pause').disabled=!active;
+    $('shuffle').disabled=!active||paused;
+}
+function pauseGame(){if(!active)return;paused=true;stopClock();if(drag){const id=drag.id;drag=null;if(svg.hasPointerCapture(id))svg.releasePointerCapture(id)}clearGlow();hover=-1;resetZoom();cursor=null;svg.style.cursor='default';draw();syncClock()}
+function resumeGame(){if(!active||document.hidden||!document.hasFocus()||$('modal').open)return;paused=false;syncClock()}
+function togglePause(){if(paused)resumeGame();else pauseGame()}
+function activity(){if(runningSince===null)return;const now=performance.now();if(now-lastActivity>=idleLimit){pauseGame();return}lastActivity=now;scheduleIdle()}
+for(const type of ['pointermove','pointerdown','keydown','wheel'])window.addEventListener(type,activity,{capture:true,passive:true});
+window.addEventListener('blur',()=>{if(active)pauseGame();else syncClock()});
+window.addEventListener('focus',syncClock);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)pauseGame();else syncClock()});
+window.addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!$('modal').open&&!e.target.matches?.('input,textarea,select,[contenteditable=true]')){e.preventDefault();togglePause()}});
+$('pause').onclick=togglePause;$('resume').onclick=resumeGame;
+$('modal').addEventListener('close',syncClock);
+let afterglow=-1,glowTimer=0,glowEdges=[],glowNodes=[];
+// The release highlight and live hover are independent; live hover wins on shared elements.
+function clearGlow(){clearTimeout(glowTimer);glowTimer=0;afterglow=-1;glowEdges=[];glowNodes=[];$('recent').replaceChildren();$('recent-nodes').replaceChildren()}
+function startGlow(i){
+    clearGlow();afterglow=i;
+    const focus=new Set(i>=0?[i]:edges[-i-2]);
+    const neighbors=new Set();
+    const eg=el('g',{class:'recent-mark'},$('recent'));
+    const ng=el('g',{class:'recent-mark'},$('recent-nodes'));
+    for(const [a,b] of edges){if(!focus.has(a)&&!focus.has(b))continue;glowEdges.push({a,b,el:el('line',{},eg)});if(!focus.has(a))neighbors.add(a);if(!focus.has(b))neighbors.add(b)}
+    for(const j of [...focus,...neighbors])glowNodes.push({i:j,el:el('circle',{r:5.5,class:focus.has(j)?'selected':''},ng)});
+    // Let the CSS animation finish before removing its SVG layers.
+    ng.addEventListener('animationend',()=>{if(ng.parentNode===$('recent-nodes'))clearGlow()},{once:true});
+    glowTimer=setTimeout(clearGlow,1600);
+}
+function drawGlow(focus,neighbors){
+    if(afterglow===-1)return;
+    for(const g of glowEdges){const a=vertices[g.a],b=vertices[g.b];for(const [k,v] of Object.entries({x1:a.x,y1:a.y,x2:b.x,y2:b.y}))g.el.setAttribute(k,v);g.el.style.visibility=focus.has(g.a)||focus.has(g.b)?'hidden':'visible'}
+    for(const g of glowNodes){const v=vertices[g.i];g.el.setAttribute('cx',v.x);g.el.setAttribute('cy',v.y);g.el.style.visibility=focus.has(g.i)||neighbors.has(g.i)?'hidden':'visible'}
+}
+const rand=n=>Math.floor(Math.random()*n);
+// Parameter on l2 at the intersection with l1, from AVM1 intercept_value.
+function intercept(l1,l2){return (l1.dx*(l2.y-l1.y)-l1.dy*(l2.x-l1.x))/(l1.dy*l2.dx-l1.dx*l2.dy)}
+function segment(a,b){return {x:a.x,y:a.y,dx:b.x-a.x,dy:b.y-a.y}}
+function crosses(a,b,c,d){const p=segment(a,b),q=segment(c,d),t=intercept(p,q),u=intercept(q,p);return t>=0&&t<=1&&u>=0&&u<=1}
+function graph(n){let lines, pairs, ids; do {lines=Array.from({length:n},()=>({x:rand(1024)-512,y:rand(1024)-512,dx:rand(1024)-512,dy:rand(1024)-512}));pairs=[];ids=new Map();for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){ids.set(i+','+j,pairs.length);pairs.push([i,j]);}}while(pairs.some(([i,j])=>!Number.isFinite(intercept(lines[i],lines[j]))));const result=[];for(let i=0;i<n;i++){const order=lines.map((l,j)=>({j,t:intercept(l,lines[i])})).filter(v=>v.j!==i).sort((a,b)=>a.t-b.t);const id=j=>ids.get(Math.min(i,j)+','+Math.max(i,j));for(let k=1;k<order.length;k++)result.push([id(order[k-1].j),id(order[k].j)]);}return {count:pairs.length,result};}
+function el(tag,attrs,parent){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e;}
+function init(){clearGlow();const g=graph(level+3);vertices=Array.from({length:g.count},()=>({x:0,y:0}));pristine=true;circleLayout();edges=g.result;active=true;drag=null;hover=-1;stopClock();elapsed=0;paused=document.hidden||!document.hasFocus();$('edges').replaceChildren();$('nodes').replaceChildren();edges.forEach(e=>e.el=el('line',{},$('edges')));vertices.forEach((v,i)=>{v.el=el('circle',{r:5.5,'data-index':i},$('nodes'));});draw();stats();syncClock();}
+function stats(){$('stats').textContent=`Level: ${level}\nScore: ${score}`}
+function draw(){
+    const target=drag?.i??hover;
+    const focus=new Set(target===-1?[]:target>=0?[target]:edges[-target-2]);
+    const neighbors=new Set();
+    for(const e of edges){const [a,b]=e,p=vertices[a],q=vertices[b];for(const [k,v] of Object.entries({x1:p.x,y1:p.y,x2:q.x,y2:q.y}))e.el.setAttribute(k,v);const hi=focus.has(a)||focus.has(b);e.el.style.stroke=hi?'var(--focus)':'var(--edge)';if(hi){if(!focus.has(a))neighbors.add(a);if(!focus.has(b))neighbors.add(b)}}
+    vertices.forEach((v,i)=>{v.el.setAttribute('cx',v.x);v.el.setAttribute('cy',v.y);v.el.style.fill=focus.has(i)?'var(--focus)':neighbors.has(i)?'var(--neighbor)':'var(--node)'});
+    drawGlow(focus,neighbors);
+}
+function solved(){for(let i=0;i<edges.length;i++){const [a,b]=edges[i];for(let j=i+1;j<edges.length;j++){const [c,d]=edges[j];if(a===c||a===d||b===c||b===d)continue;if(crosses(vertices[a],vertices[b],vertices[c],vertices[d]))return false;}}return true;}
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(scene.getScreenCTM().inverse())}
+function nearest(p){let index=-1,best=hitRadius*hitRadius;for(let i=0;i<vertices.length;i++){const v=vertices[i],d=(v.x-p.x)**2+(v.y-p.y)**2;if(d<=best){best=d;index=i}}return index}
+// Negative targets below -1 identify edges; nonnegative targets identify nodes.
+function nearestTarget(p){const node=nearest(p);if(node>=0)return node;let best=(edgeHitRadius/zoom)**2,target=-1;for(let i=0;i<edges.length;i++){const [a,b]=edges[i],v=vertices[a],w=vertices[b],dx=w.x-v.x,dy=w.y-v.y,len=dx*dx+dy*dy;if(!len)continue;const t=Math.max(0,Math.min(1,((p.x-v.x)*dx+(p.y-v.y)*dy)/len));const d=(p.x-v.x-t*dx)**2+(p.y-v.y-t*dy)**2;if(d<=best){best=d;target=-i-2}}return target}
+function resetDragAnchor(p){drag.origin=p;drag.positions=drag.indices.map(i=>({x:vertices[i].x,y:vertices[i].y}))}
+function moveDrag(p){const {origin,positions,indices}=drag;let dx=p.x-origin.x,dy=p.y-origin.y;dx=Math.max(margin-Math.min(...positions.map(v=>v.x)),Math.min(W-margin-Math.max(...positions.map(v=>v.x)),dx));dy=Math.max(margin-Math.min(...positions.map(v=>v.y)),Math.min(H-margin-Math.max(...positions.map(v=>v.y)),dy));indices.forEach((i,j)=>{vertices[i].x=positions[j].x+dx;vertices[i].y=positions[j].y+dy})}
+function updateHover(){if(drag||!active||paused||$('modal').open||!cursor)return;const i=nearestTarget(point(cursor));if(i!==hover){hover=i;draw()}svg.style.cursor='default'}
+function setZoom(on){const next=on?zoomFactor:1;if(next===zoom)return;if(on){if(!cursor)return;anchor=new DOMPoint(cursor.clientX,cursor.clientY).matrixTransform(svg.getScreenCTM().inverse())}zoom=next;scene.setAttribute('transform',`translate(${anchor.x} ${anchor.y}) scale(${zoom}) translate(${-anchor.x} ${-anchor.y})`);if(drag&&cursor){resetDragAnchor(point(cursor))}updateHover()}
+window.addEventListener('keydown',e=>{if(e.code!=='Space'||e.altKey||e.ctrlKey||e.metaKey||$('modal').open||!active||paused||!cursor)return;if(e.target.matches?.('input,textarea,select,[contenteditable=true]'))return;e.preventDefault();if(!spaceHeld){spaceHeld=true;setZoom(true)}});
+window.addEventListener('keyup',e=>{if(e.code==='Space'&&spaceHeld){e.preventDefault();spaceHeld=false;setZoom(false)}});
+function resetZoom(){spaceHeld=false;setZoom(false)}
+window.addEventListener('blur',resetZoom);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetZoom()});
+function remember(e){cursor={clientX:e.clientX,clientY:e.clientY}}
+svg.addEventListener('pointerenter',e=>{remember(e);updateHover()});
+svg.addEventListener('pointerleave',()=>{if(!drag){cursor=null;hover=-1;svg.style.cursor='default';draw();resetZoom()}});
+svg.addEventListener('pointerdown',e=>{if(!active||paused||drag||e.button!==0)return;remember(e);const p=point(e),i=nearestTarget(p);if(i===-1)return;e.preventDefault();drag={i,id:e.pointerId,indices:i>=0?[i]:edges[-i-2].slice()};resetDragAnchor(p);svg.setPointerCapture(e.pointerId);svg.style.cursor='default';draw()});
+svg.addEventListener('pointermove',e=>{if(paused||!active)return;if(drag&&drag.id!==e.pointerId)return;remember(e);if(!drag){updateHover();return}pristine=false;moveDrag(point(e));draw()});
+function release(e){if(drag?.id!==e.pointerId)return;const i=drag.i;drag=null;hover=-1;if(e.type==='pointerup')startGlow(i);else clearGlow();svg.style.cursor='default';draw();const r=svg.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){remember(e);updateHover()}else{cursor=null;resetZoom()}if(e.type==='pointerup'&&solved())complete()}
+svg.addEventListener('pointerup',release);svg.addEventListener('pointercancel',release);svg.addEventListener('lostpointercapture',release);
+function modal(title,body,label,fn,cancel){stopClock();resetZoom();clearGlow();hover=-1;cursor=null;draw();$('heading').textContent=title;$('details').textContent=body;$('continue').textContent=label;$('cancel').hidden=!cancel;$('continue').onclick=()=>{$('modal').close();fn()};$('cancel').onclick=()=>{$('modal').close()};$('modal').showModal();syncClock()}
+$('about').onclick=()=>{
+    modal('Uncross the Lines','','Close',()=>{});
+    const info=document.createElement('div');info.className='about-info';
+    info.innerHTML='<p>A modern HTML5 adaptation of Planarity (2005).</p><p>Original game by John Tantalo<br>Original concept by Mary Radcliffe</p><p><a href="https://planarity.net/" target="_blank" rel="noopener noreferrer">planarity.net</a><br><a href="https://github.com/evvadim/uncross-the-lines" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></p><p class="muted">Version 1.0.0 · 2026<br>Adapted with permission from the original developer.<br>Reimplemented using HTML5, JavaScript and SVG.<br>Released under the MIT License.<br>Not affiliated with the original authors.</p>';
+    $('details').append(info);
+};
+function complete(){stopClock();active=false;const sec=Math.floor(elapsed/1000),bonus=Math.max(0,100*2**(level-1)-sec);score+=bonus;progress={level,score};saveProgress();stats();modal(`Level ${level} completed.`,`Elapsed time: ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} · Bonus: ${bonus} · Score: ${score}`,'Next Level',()=>{level++;init()})}
+$('modal').addEventListener('cancel',e=>e.preventDefault());$('shuffle').onclick=()=>{if(!active||paused)return;clearGlow();hover=-1;pristine=false;vertices.forEach(v=>{v.x=6+rand(W-12);v.y=6+rand(H-12)});draw()};function best(){try{return +(localStorage.getItem('uncross-best')||0)}catch{return 0}}$('records').onclick=()=>modal('High Scores',`Local best: ${Math.max(best(),score)}`,'Close',()=>{});$('quit').onclick=()=>modal('Quit game?',`Score: ${score}`,'Restart Level',()=>{try{localStorage.setItem('uncross-best',Math.max(best(),score))}catch{}level=progress.level+1;score=progress.score;init()},true);$('reset').onclick=()=>modal('Reset progress?','Start again at level 1. High scores will be kept.','Reset',()=>{try{localStorage.setItem('uncross-best',Math.max(best(),score));localStorage.removeItem(progressKey)}catch{}progress={level:0,score:0};level=1;score=0;init()},true);resizeBoard();init();new ResizeObserver(resizeBoard).observe(svg);
+</script></html>
