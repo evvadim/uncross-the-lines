@@ -1,6 +1,6 @@
 # Uncross the Lines
 
-Version 1.0.0 — an unofficial HTML5 adaptation of Planarity (2005), published with permission from original developer John Tantalo.
+Version 1.0.1 — an unofficial HTML5 adaptation of Planarity (2005), published with permission from original developer John Tantalo.
 
 Move vertices until no edges cross. Each level generates a new planar graph; completion awards a time-dependent bonus.
 
@@ -17,7 +17,11 @@ Open `index.html` in a modern browser or serve it using any static web server. N
 - Hold Space to zoom around the pointer; press P to pause or resume.
 - The game pauses when inactive for 30 seconds or when the window loses focus.
 - Progress, local high scores and theme preferences are stored in the browser. Reset Progress clears level progress but preserves high scores.
-- Choose Auto, Light or Dark theme.
+- Choose Auto, Light or Dark theme. The SVG tab icon follows the selected theme in browsers that support it.
+
+## Icons
+
+The tab icons are embedded in `index.html`, so gameplay and the tab icon do not require external assets. The standalone SVG and ICO files and Apple touch icons are provided for static hosting. The 192 and 512 px PNG icons are available for future PWA support; no manifest or service worker is included.
 
 ## Credits and license
 
