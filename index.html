@@ -5,7 +5,7 @@
     Original website: https://planarity.net/
     Adaptation source: https://github.com/evvadim/uncross-the-lines
     Adaptation, 2026. Not affiliated with the original authors.
-    Adapted with permission from John Tantalo. Version 1.0.1.
+    Adapted with permission from John Tantalo. Version 1.0.2.
     The HTML5 adaptation is released under the MIT License; the original SWF is not included.
 
 MIT License
@@ -38,7 +38,7 @@ SOFTWARE.
 
 .board-wrap{position:relative;flex:1 1 0;min-width:0;min-height:0;overflow:hidden}.board-wrap svg{width:100%;height:100%}.board-wrap.paused svg{filter:blur(8px);opacity:.48;pointer-events:none}.pause-cover{position:absolute;inset:0;display:grid;place-items:center;background:var(--backdrop);z-index:1}.pause-cover[hidden]{display:none}.pause-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;box-shadow:0 12px 40px #0002}.pause-card h2{margin:0 0 16px;font-size:20px;font-weight:600}dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .about-info{max-width:340px;line-height:1.55}.about-info p{margin:12px 0}.about-info a{color:var(--node)}.about-info .muted{color:var(--muted);font-size:12px}
-.recent-mark{pointer-events:none;animation:recent-fade 1250ms linear both}.recent-mark line{stroke:var(--focus)}.recent-mark circle{fill:var(--neighbor)}.recent-mark circle.selected{fill:var(--focus)}
+.recent-mark{pointer-events:none}.recent-mark.fading{animation:recent-fade 1250ms linear both}.recent-mark line{stroke:var(--focus)}.recent-mark circle{fill:var(--neighbor)}.recent-mark circle.selected{fill:var(--focus)}
 @keyframes recent-fade{0%,80%{opacity:1}100%{opacity:0}}
 </style><main><div class="board-wrap" id="board-wrap"><svg id="board" aria-label="Drag vertices until no lines cross"><g id="scene"><g id="edges"></g><g id="recent"></g><g id="nodes"></g><g id="recent-nodes"></g></g></svg><div id="pause-cover" class="pause-cover" hidden><div class="pause-card"><h2>Game paused</h2><button id="resume">Resume</button></div></div></div><div class="toolbar"><button id="shuffle">Shuffle</button><button id="pause">Pause</button><button id="quit">Quit</button><button id="records">High Scores</button><button id="reset">Reset Progress</button><button id="about">About</button><span class="stats" id="stats"></span><label class="theme-control">Theme <select id="theme" aria-label="Color theme"><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div><dialog id="modal"><h2 id="heading"></h2><div id="details"></div><button id="continue">Continue</button><button id="cancel" hidden>Cancel</button></dialog></main><script>
 'use strict';
@@ -87,9 +87,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)pau
 window.addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!$('modal').open&&!e.target.matches?.('input,textarea,select,[contenteditable=true]')){e.preventDefault();togglePause()}});
 $('pause').onclick=togglePause;$('resume').onclick=resumeGame;
 $('modal').addEventListener('close',syncClock);
-let afterglow=-1,glowTimer=0,glowEdges=[],glowNodes=[];
+let afterglow=-1,glowTimer=0,glowEdges=[],glowNodes=[],glowGroups=[],glowFading=false;
 // The release highlight and live hover are independent; live hover wins on shared elements.
-function clearGlow(){clearTimeout(glowTimer);glowTimer=0;afterglow=-1;glowEdges=[];glowNodes=[];$('recent').replaceChildren();$('recent-nodes').replaceChildren()}
+function clearGlow(){clearTimeout(glowTimer);glowTimer=0;afterglow=-1;glowEdges=[];glowNodes=[];glowGroups=[];glowFading=false;$('recent').replaceChildren();$('recent-nodes').replaceChildren()}
 function startGlow(i){
     clearGlow();afterglow=i;
     const focus=new Set(i>=0?[i]:edges[-i-2]);
@@ -98,9 +98,20 @@ function startGlow(i){
     const ng=el('g',{class:'recent-mark'},$('recent-nodes'));
     for(const [a,b] of edges){if(!focus.has(a)&&!focus.has(b))continue;glowEdges.push({a,b,el:el('line',{},eg)});if(!focus.has(a))neighbors.add(a);if(!focus.has(b))neighbors.add(b)}
     for(const j of [...focus,...neighbors])glowNodes.push({i:j,el:el('circle',{r:5.5,class:focus.has(j)?'selected':''},ng)});
-    // Let the CSS animation finish before removing its SVG layers.
-    ng.addEventListener('animationend',()=>{if(ng.parentNode===$('recent-nodes'))clearGlow()},{once:true});
-    glowTimer=setTimeout(clearGlow,1600);
+    glowGroups=[eg,ng];
+    ng.addEventListener('animationend',()=>{if(glowFading&&ng===glowGroups[1])clearGlow()});
+}
+// Start the afterglow only when the released target is no longer hovered.
+// Returning to it before the fade ends cancels the countdown.
+function syncGlow(target){
+    if(afterglow===-1)return;
+    if(target===afterglow){
+        if(glowFading){clearTimeout(glowTimer);glowTimer=0;glowFading=false;for(const g of glowGroups)g.classList.remove('fading')}
+    }else if(!glowFading){
+        glowFading=true;
+        for(const g of glowGroups)g.classList.add('fading');
+        glowTimer=setTimeout(clearGlow,1600);
+    }
 }
 function drawGlow(focus,neighbors){
     if(afterglow===-1)return;
@@ -131,7 +142,7 @@ function nearest(p){let index=-1,best=hitRadius*hitRadius;for(let i=0;i<vertices
 function nearestTarget(p){const node=nearest(p);if(node>=0)return node;let best=(edgeHitRadius/zoom)**2,target=-1;for(let i=0;i<edges.length;i++){const [a,b]=edges[i],v=vertices[a],w=vertices[b],dx=w.x-v.x,dy=w.y-v.y,len=dx*dx+dy*dy;if(!len)continue;const t=Math.max(0,Math.min(1,((p.x-v.x)*dx+(p.y-v.y)*dy)/len));const d=(p.x-v.x-t*dx)**2+(p.y-v.y-t*dy)**2;if(d<=best){best=d;target=-i-2}}return target}
 function resetDragAnchor(p){drag.origin=p;drag.positions=drag.indices.map(i=>({x:vertices[i].x,y:vertices[i].y}))}
 function moveDrag(p){const {origin,positions,indices}=drag;let dx=p.x-origin.x,dy=p.y-origin.y;dx=Math.max(margin-Math.min(...positions.map(v=>v.x)),Math.min(W-margin-Math.max(...positions.map(v=>v.x)),dx));dy=Math.max(margin-Math.min(...positions.map(v=>v.y)),Math.min(H-margin-Math.max(...positions.map(v=>v.y)),dy));indices.forEach((i,j)=>{vertices[i].x=positions[j].x+dx;vertices[i].y=positions[j].y+dy})}
-function updateHover(){if(drag||!active||paused||$('modal').open||!cursor)return;const i=nearestTarget(point(cursor));if(i!==hover){hover=i;draw()}svg.style.cursor='default'}
+function updateHover(){if(drag||!active||paused||$('modal').open||!cursor)return;const i=nearestTarget(point(cursor));if(i!==hover){hover=i;syncGlow(i);draw()}svg.style.cursor='default'}
 function setZoom(on){const next=on?zoomFactor:1;if(next===zoom)return;if(on){if(!cursor)return;anchor=new DOMPoint(cursor.clientX,cursor.clientY).matrixTransform(svg.getScreenCTM().inverse())}zoom=next;scene.setAttribute('transform',`translate(${anchor.x} ${anchor.y}) scale(${zoom}) translate(${-anchor.x} ${-anchor.y})`);if(drag&&cursor){resetDragAnchor(point(cursor))}updateHover()}
 window.addEventListener('keydown',e=>{if(e.code!=='Space'||e.altKey||e.ctrlKey||e.metaKey||$('modal').open||!active||paused||!cursor)return;if(e.target.matches?.('input,textarea,select,[contenteditable=true]'))return;e.preventDefault();if(!spaceHeld){spaceHeld=true;setZoom(true)}});
 window.addEventListener('keyup',e=>{if(e.code==='Space'&&spaceHeld){e.preventDefault();spaceHeld=false;setZoom(false)}});
@@ -139,16 +150,25 @@ function resetZoom(){spaceHeld=false;setZoom(false)}
 window.addEventListener('blur',resetZoom);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetZoom()});
 function remember(e){cursor={clientX:e.clientX,clientY:e.clientY}}
 svg.addEventListener('pointerenter',e=>{remember(e);updateHover()});
-svg.addEventListener('pointerleave',()=>{if(!drag){cursor=null;hover=-1;svg.style.cursor='default';draw();resetZoom()}});
-svg.addEventListener('pointerdown',e=>{if(!active||paused||drag||e.button!==0)return;remember(e);const p=point(e),i=nearestTarget(p);if(i===-1)return;e.preventDefault();drag={i,id:e.pointerId,indices:i>=0?[i]:edges[-i-2].slice()};resetDragAnchor(p);svg.setPointerCapture(e.pointerId);svg.style.cursor='default';draw()});
+svg.addEventListener('pointerleave',()=>{if(!drag){cursor=null;hover=-1;syncGlow(-1);svg.style.cursor='default';draw();resetZoom()}});
+svg.addEventListener('pointerdown',e=>{if(!active||paused||drag||e.button!==0)return;remember(e);const p=point(e),i=nearestTarget(p);if(i===-1)return;e.preventDefault();drag={i,id:e.pointerId,indices:i>=0?[i]:edges[-i-2].slice()};resetDragAnchor(p);syncGlow(i);svg.setPointerCapture(e.pointerId);svg.style.cursor='default';draw()});
 svg.addEventListener('pointermove',e=>{if(paused||!active)return;if(drag&&drag.id!==e.pointerId)return;remember(e);if(!drag){updateHover();return}pristine=false;moveDrag(point(e));draw()});
-function release(e){if(drag?.id!==e.pointerId)return;const i=drag.i;drag=null;hover=-1;if(e.type==='pointerup')startGlow(i);else clearGlow();svg.style.cursor='default';draw();const r=svg.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){remember(e);updateHover()}else{cursor=null;resetZoom()}if(e.type==='pointerup'&&solved())complete()}
+function release(e){
+    if(drag?.id!==e.pointerId)return;
+    const i=drag.i;drag=null;hover=-1;
+    const r=svg.getBoundingClientRect();
+    const canHover=e.type==='pointerup'&&e.pointerType!=='touch'&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+    if(canHover){remember(e);hover=nearestTarget(point(cursor))}else{cursor=null;resetZoom()}
+    if(e.type==='pointerup'){startGlow(i);syncGlow(hover)}else clearGlow();
+    svg.style.cursor='default';draw();
+    if(e.type==='pointerup'&&solved())complete();
+}
 svg.addEventListener('pointerup',release);svg.addEventListener('pointercancel',release);svg.addEventListener('lostpointercapture',release);
 function modal(title,body,label,fn,cancel){stopClock();resetZoom();clearGlow();hover=-1;cursor=null;draw();$('heading').textContent=title;$('details').textContent=body;$('continue').textContent=label;$('cancel').hidden=!cancel;$('continue').onclick=()=>{$('modal').close();fn()};$('cancel').onclick=()=>{$('modal').close()};$('modal').showModal();syncClock()}
 $('about').onclick=()=>{
     modal('Uncross the Lines','','Close',()=>{});
     const info=document.createElement('div');info.className='about-info';
-    info.innerHTML='<p>A modern HTML5 adaptation of Planarity (2005).</p><p>Original game by John Tantalo<br>Original concept by Mary Radcliffe</p><p><a href="https://planarity.net/" target="_blank" rel="noopener noreferrer">planarity.net</a><br><a href="https://github.com/evvadim/uncross-the-lines" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></p><p class="muted">Version 1.0.1 · 2026<br>Adapted with permission from the original developer.<br>Reimplemented using HTML5, JavaScript and SVG.<br>Released under the MIT License.<br>Not affiliated with the original authors.</p>';
+    info.innerHTML='<p>A modern HTML5 adaptation of Planarity (2005).</p><p>Original game by John Tantalo<br>Original concept by Mary Radcliffe</p><p><a href="https://planarity.net/" target="_blank" rel="noopener noreferrer">planarity.net</a><br><a href="https://github.com/evvadim/uncross-the-lines" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></p><p class="muted">Version 1.0.2 · 2026<br>Adapted with permission from the original developer.<br>Reimplemented using HTML5, JavaScript and SVG.<br>Released under the MIT License.<br>Not affiliated with the original authors.</p>';
     $('details').append(info);
 };
 function complete(){stopClock();active=false;const sec=Math.floor(elapsed/1000),bonus=Math.max(0,100*2**(level-1)-sec);score+=bonus;progress={level,score};saveProgress();stats();modal(`Level ${level} completed.`,`Elapsed time: ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} · Bonus: ${bonus} · Score: ${score}`,'Next Level',()=>{level++;init()})}

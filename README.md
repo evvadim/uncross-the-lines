@@ -1,6 +1,6 @@
 # Uncross the Lines
 
-Version 1.0.1 — an unofficial HTML5 adaptation of Planarity (2005), published with permission from original developer John Tantalo.
+Version 1.0.2 — an unofficial HTML5 adaptation of Planarity (2005), published with permission from original developer John Tantalo.
 
 Move vertices until no edges cross. Each level generates a new planar graph; completion awards a time-dependent bonus.
 
@@ -13,7 +13,7 @@ Open `index.html` in a modern browser or serve it using any static web server. N
 ## Controls
 
 - Drag a vertex to move it; drag an edge to move its two endpoints together.
-- Hover to highlight connected vertices and edges. After release, the connected vertices and edges remain highlighted for one second, then fade over 250 ms. Hover remains immediate and takes precedence over the fading highlight.
+- Hover to highlight connected vertices and edges. After releasing a vertex or edge, its connected vertices and edges stay highlighted while the pointer remains over it. When the pointer leaves, the highlight remains for one second, then fades over 250 ms. On touchscreens, the countdown starts on release. Returning before the fade ends resets the countdown. Hover remains immediate and takes precedence over the fading highlight.
 - Hold Space to zoom around the pointer; press P to pause or resume.
 - The game pauses when inactive for 30 seconds or when the window loses focus.
 - Progress, local high scores and theme preferences are stored in the browser. Reset Progress clears level progress but preserves high scores.
