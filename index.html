@@ -5,7 +5,7 @@
     Original website: https://planarity.net/
     Adaptation source: https://github.com/evvadim/uncross-the-lines
     Adaptation, 2026. Not affiliated with the original authors.
-    Adapted with permission from John Tantalo. Version 1.0.2.
+    Adapted with permission from John Tantalo. Version 1.2.0.
     The HTML5 adaptation is released under the MIT License; the original SWF is not included.
 
 MIT License
@@ -33,14 +33,15 @@ SOFTWARE.
 --><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Uncross the Lines</title><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAHPElEQVR4nK2XbXBV1RWGn7XPvud+xBASElACiQRDQPkwIEzHYscUO0ULWktSO05rP6zUYp1KLf3RH62d6YyjTlur4pTOdCptBWqo0xkEbasFB+0oSkChhAQkCUQ+k0A+7r25956zV38kESwXE2dYM+fPOfus913vftc+6wgggAJUzFzwJYOuQmQRqhOGn12OUIFTKvJvDYInOg69txcaPGgMBTDQIFfPOvKUIKtEwDl3mXAvCBGMGJy6fpxb096yZx00eAJwdU3tWi/irwqDbAgIiDBK9SJgZGiJU0V1VAqKqkOMZzyPMAi+3dHS9JxUzqhdajzvZdUwAPFGAx4BzwaOTDCkVNQafGvGQgLAiQiqmjbiai3CjxAUHb3qEfAgVMqL4vxkSQ0Aj7/Wyom+NNaTsZAwqi40xhY4pz+1IrJQnRPAGwv9iDH0JDM8uuwaViysBCNkAseqxiYmFcbIhmPxjxinTlXlNgMUjQUYwBqhJ5VlclGMG6tKIXAM9mdYVFnMlPFxulNZrJGxtI6gKiKUGcYguxFBBM4MZLhpeik7HqrjXCpLY9NRQqcU+JbtP7iZuuoyzgxkPnpnDCFmtBXWCINBSCob8rOl1/LiysX888BJ7vzDf/jeC02cGhhk4+5jbGg6SuPKxTxy63WkcyHpXIg1o5OweWmJQVFEhO5UhuklBTxz13xmTy5i5fPv0Li3k5KED8CrLaf54sxJLPjVa+w/3stv6mv57PRSHvhrE4e7BxifiKKqCILqxf7Iq0Auk0SDHIOpfhrmTWHHQ3WICDc/uZ3N73UyocBHZMiQWw+coLqskMVVpWxoOkbdb7cTqrJjdR131U5hMNWPBjlymeQYFBDBBVlm33Ivpdd9gcpzb/PI9A94emcbj73ajDHChIRP4IZ6Le577Ok8x6n+NEtmTGTvh+c4NZDhjnVvsuaWmTxTfz2ltStoL1pI13//xYHt6zHW58JeNeexDWEmxYSKucxbtppJU2vwF93H17d084uXdpPwI8St9xE4QMQIfYM5Xms9w22zrsSIEPUMV8R8frl1D/WNndgbvsOkqTXMW7aaCRVzCDMp5ALrXbAFCmIIsimC7CAihlNdXTS1n6Q4EQOGjtwLwyn41uOlAyeomVhITdkVpANFXUiBhUxROQODGVQhzA4SZNPDvs+jgKpi/Ri9Jw6x87k1hN37CQ5vJX36MBKJ5jWQUyXhe+w+dpaeVJZbZl5JT98AkYjlK3ffx+dvnE/0xOvkTu9n5/o19J5oxfpxNN8WnCcRp61pG/v+/hjTJvrEC4sJgyCvgWCoTc+mc7z+QRdfnllCTXU13/r+w5SUlrJ505+JB6c5uO0JjuzehvUTFxVyURc4F5IYV8LRzk7wfCqvriKXyyIm/5EhYjDqeHFPO72T5lJ/z/20HT7I759+nFgsjo0V0HG0k0RhCc6FF72fN6sxhv5zPRw/1kH1rDmoy/eFEYwxJJNJriotYfLieo7Ep9P17su82LgRUWX2vAUcP9pOf28P5hIF5L07MiIdat7H1IppXFFYiAvPb4MMGymVTDJz9ly++8DDpANHcfMW6icPotZnXNF4yqdW0tq8H2V4whgrAecUP+LT3nYI43lMqawim80hxmCMIZvNoM6x9PZ67vzqN3n3rTd4Yf3v2LyrlQVVV1Fe4FE6uQJrI7S3HcKP+Li8Kl7iKAbFs5bes2c5ebyTGbPm0nJgH0YMyYE+riyfyvIVdxOPJ9i4fh1thw9SVJBgV2cfqWzITVVldFdcy+mTnfSe7SEW/7jzx0AARAQFWpvfZ/Hn6ohaSA30sujGOpbcejuHW5rZtGUdqWSSgsJxGJQzyRxvtH7IvZ+ZSmOkgv3vvHk+16cloKpErMexjg4Gx8/lhoafMy7bTnVVJVv+toF339pJJOJjbYSBvj48z5BLptjUMsjX7nkQ6bV0dDyPtd4lwT+RAGJwQYby+beTGjeHioXXUUQPp/f8heIJZdzR8A1QHUouAAYNM/jX3sUr4fUUFBvKa5fT88qz4MdAL27BTyYwrEK0oIhYTMikoav7HAQBldOuGR7dz1cmCC4MMMWlWB8iMSGaGP+J1Y8QUPJMRaoOG41zcPufiBdNJF5Yyt6XnuR46y68SPSixCKGIJtm8oxd1C5fTbqvi4M71mOj8bzH+AiMVNbMPyVGyoY/kR8nIoILcmgYgDGgSiR6aUeLCLlMeqjpnUM8i7ER8ozKI0WfNSK6zYgRyENTFWMj2GgCG4li/TjOOXR47///cs5h/fjQ2mjiUuCAOjFGVfUdI4SPOhcmRYwAeUmojoCOPnJ/bG1+pRSGJz7k16bt4PutqvqgGM+AGFRDLnTX5QsdUlmdZ32rLlzb3tL0DwMNXkfLnj+6IHc/Qr/xrIeMbab+VCGIMZ4R8bwwl13b3nLND4GRuXnoV7myet71Yu2PRXWJwiQu4+85SDfC2wrPdjTv3jaS+38DtExq1tNn7AAAAABJRU5ErkJggg=="><link id="game-favicon" rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cstyle%3E%40media%20%28prefers-color-scheme%3A%20dark%29%20%7B.bg%7Bfill%3A%23202832%7D.edge%7Bstroke%3A%238999ad%7D.node%7Bfill%3A%2372aaf2%7D.active-edge%7Bstroke%3A%23f5a078%7D.active-node%7Bfill%3A%23f5a078%7D%7D%3C%2Fstyle%3E%3Crect%20class%3D%22bg%22%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2226%22%20fill%3D%22%23f3f5f7%22%2F%3E%3Cline%20class%3D%22active-edge%22%20x1%3D%2264.000%22%20y1%3D%2224.000%22%20x2%3D%22102.042%22%20y2%3D%2251.639%22%20stroke%3D%22%23dc654b%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20class%3D%22edge%22%20x1%3D%22102.042%22%20y1%3D%2251.639%22%20x2%3D%2287.511%22%20y2%3D%2296.361%22%20stroke%3D%22%2365758a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20class%3D%22edge%22%20x1%3D%2287.511%22%20y1%3D%2296.361%22%20x2%3D%2240.489%22%20y2%3D%2296.361%22%20stroke%3D%22%2365758a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20class%3D%22edge%22%20x1%3D%2240.489%22%20y1%3D%2296.361%22%20x2%3D%2225.958%22%20y2%3D%2251.639%22%20stroke%3D%22%2365758a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20class%3D%22active-edge%22%20x1%3D%2225.958%22%20y1%3D%2251.639%22%20x2%3D%2264.000%22%20y2%3D%2224.000%22%20stroke%3D%22%23dc654b%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20class%3D%22active-edge%22%20x1%3D%2264.000%22%20y1%3D%2224.000%22%20x2%3D%2287.511%22%20y2%3D%2296.361%22%20stroke%3D%22%23dc654b%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20class%3D%22edge%22%20x1%3D%22102.042%22%20y1%3D%2251.639%22%20x2%3D%2240.489%22%20y2%3D%2296.361%22%20stroke%3D%22%2365758a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20class%3D%22active-node%22%20cx%3D%2264.000%22%20cy%3D%2224.000%22%20r%3D%227%22%20fill%3D%22%23dc654b%22%2F%3E%3Ccircle%20class%3D%22node%22%20cx%3D%22102.042%22%20cy%3D%2251.639%22%20r%3D%227%22%20fill%3D%22%233877c9%22%2F%3E%3Ccircle%20class%3D%22node%22%20cx%3D%2287.511%22%20cy%3D%2296.361%22%20r%3D%227%22%20fill%3D%22%233877c9%22%2F%3E%3Ccircle%20class%3D%22node%22%20cx%3D%2240.489%22%20cy%3D%2296.361%22%20r%3D%227%22%20fill%3D%22%233877c9%22%2F%3E%3Ccircle%20class%3D%22node%22%20cx%3D%2225.958%22%20cy%3D%2251.639%22%20r%3D%227%22%20fill%3D%22%233877c9%22%2F%3E%3C%2Fsvg%3E"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><style>
 :root{color-scheme:light;--board:#f3f5f7;--panel:#e9edf1;--surface:#f9fafb;--text:#344356;--muted:#607084;--border:#d0d8e1;--button-hover:#dfe6ee;--edge:#65758a;--node:#3877c9;--neighbor:#173f80;--focus:#dc654b;--backdrop:#24334866}
 :root[data-theme="dark"]{color-scheme:dark;--board:#202832;--panel:#19212b;--surface:#2a3542;--text:#e0e7ef;--muted:#a6b5c6;--border:#394858;--button-hover:#354457;--edge:#8999ad;--node:#72aaf2;--neighbor:#d4e6ff;--focus:#f5a078;--backdrop:#10151dcc}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:var(--board);color:var(--text);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;background:var(--board);user-select:none;-webkit-user-select:none}svg{width:100%;height:0;min-width:0;min-height:0;flex:1 1 0;display:block;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}line{stroke:var(--edge);stroke-width:1.6;pointer-events:none;stroke-linecap:round}circle{fill:var(--node);pointer-events:none}.toolbar{flex:0 0 auto;padding:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:clamp(11px,2vw,14px);color:var(--muted);background:var(--panel);border-top:1px solid var(--border)}button{font:inherit;font-weight:500;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.65em .9em;cursor:pointer;transition:background .15s}button:hover{background:var(--button-hover)}button:focus-visible{outline:2px solid var(--node);outline-offset:2px}.stats{margin-left:auto;white-space:pre-line;font-variant-numeric:tabular-nums;line-height:1.6}dialog{border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);text-align:center;padding:24px;max-width:90%;font:inherit;box-shadow:0 12px 40px #0002}dialog::backdrop{background:var(--backdrop)}dialog h2{font-size:20px;font-weight:600}dialog button{margin:10px 5px 0}.theme-control{display:flex;align-items:center;gap:6px;white-space:nowrap}.theme-control select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.55em;min-width:0}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:var(--board);color:var(--text);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;background:var(--board);user-select:none;-webkit-user-select:none}svg{width:100%;height:0;min-width:0;min-height:0;flex:1 1 0;display:block;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}line{stroke:var(--edge);stroke-width:var(--edge-width,1.6px);pointer-events:none;stroke-linecap:round}circle{r:var(--vertex-radius,5.5px);fill:var(--node);pointer-events:none}.toolbar{flex:0 0 auto;padding:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:clamp(11px,2vw,14px);color:var(--muted);background:var(--panel);border-top:1px solid var(--border)}button{font:inherit;font-weight:500;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.65em .9em;cursor:pointer;transition:background .15s}button:hover{background:var(--button-hover)}button:focus-visible{outline:2px solid var(--node);outline-offset:2px}.stats{margin-left:auto;white-space:pre-line;font-variant-numeric:tabular-nums;line-height:1.6}dialog{border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);text-align:center;padding:24px;max-width:90%;font:inherit;box-shadow:0 12px 40px #0002}dialog::backdrop{background:var(--backdrop)}dialog h2{font-size:20px;font-weight:600}dialog button{margin:10px 5px 0}.theme-control{display:flex;align-items:center;gap:6px;white-space:nowrap}.theme-control select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.55em;min-width:0}
 @media (orientation:landscape){main{flex-direction:row}svg{width:0;height:100%}.toolbar{order:-1;flex-direction:column;align-items:stretch;flex-wrap:nowrap;overflow-y:auto;font-size:clamp(11px,1.5vw,14px);border-top:0;border-right:1px solid var(--border)}.stats{margin:8px 0 0;padding:8px 2px;border-top:1px solid var(--border)}.theme-control{margin-top:auto;justify-content:space-between}}
 
 .board-wrap{position:relative;flex:1 1 0;min-width:0;min-height:0;overflow:hidden}.board-wrap svg{width:100%;height:100%}.board-wrap.paused svg{filter:blur(8px);opacity:.48;pointer-events:none}.pause-cover{position:absolute;inset:0;display:grid;place-items:center;background:var(--backdrop);z-index:1}.pause-cover[hidden]{display:none}.pause-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;box-shadow:0 12px 40px #0002}.pause-card h2{margin:0 0 16px;font-size:20px;font-weight:600}dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .about-info{max-width:340px;line-height:1.55}.about-info p{margin:12px 0}.about-info a{color:var(--node)}.about-info .muted{color:var(--muted);font-size:12px}
 .recent-mark{pointer-events:none}.recent-mark.fading{animation:recent-fade 1250ms linear both}.recent-mark line{stroke:var(--focus)}.recent-mark circle{fill:var(--neighbor)}.recent-mark circle.selected{fill:var(--focus)}
 @keyframes recent-fade{0%,80%{opacity:1}100%{opacity:0}}
-</style><main><div class="board-wrap" id="board-wrap"><svg id="board" aria-label="Drag vertices until no lines cross"><g id="scene"><g id="edges"></g><g id="recent"></g><g id="nodes"></g><g id="recent-nodes"></g></g></svg><div id="pause-cover" class="pause-cover" hidden><div class="pause-card"><h2>Game paused</h2><button id="resume">Resume</button></div></div></div><div class="toolbar"><button id="shuffle">Shuffle</button><button id="pause">Pause</button><button id="quit">Quit</button><button id="records">High Scores</button><button id="reset">Reset Progress</button><button id="about">About</button><span class="stats" id="stats"></span><label class="theme-control">Theme <select id="theme" aria-label="Color theme"><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div><dialog id="modal"><h2 id="heading"></h2><div id="details"></div><button id="continue">Continue</button><button id="cancel" hidden>Cancel</button></dialog></main><script>
+
+</style><main><div class="board-wrap" id="board-wrap"><svg id="board" aria-label="Drag vertices until no lines cross"><g id="scene"><g id="edges"></g><g id="recent"></g><g id="nodes"></g><g id="recent-nodes"></g></g></svg><div id="pause-cover" class="pause-cover" hidden><div class="pause-card"><h2>Game paused</h2><button id="resume">Resume</button></div></div></div><div class="toolbar"><button id="shuffle">Shuffle</button><button id="fit" title="Fit graph to window (Z)">Fit</button><button id="pause">Pause</button><button id="quit">Quit</button><button id="records">High Scores</button><button id="reset">Reset Progress</button><button id="about">About</button><span class="stats" id="stats"></span><label class="theme-control">Theme <select id="theme" aria-label="Color theme"><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div><dialog id="modal"><h2 id="heading"></h2><div id="details"></div><button id="continue">Continue</button><button id="cancel" hidden>Cancel</button></dialog></main><script>
 'use strict';
 const $=id=>document.getElementById(id), svg=$('board'), ns='http://www.w3.org/2000/svg';
 const themeMedia=matchMedia('(prefers-color-scheme: dark)');
@@ -52,9 +53,53 @@ if(themeMedia.addEventListener)themeMedia.addEventListener('change',applyTheme);
 let W=0,H=0,pristine=true;
 const margin=6, hitRadius=15, edgeHitRadius=6, zoomFactor=2.5;
 let zoom=1, anchor={x:0,y:0}, cursor=null, spaceHeld=false;
+// Persistent camera and temporary Space magnifier are independent.
+let camera={scale:1,x:0,y:0};
+const edgeZone=24, expansionDelay=500, fitPadding=20, minScale=0.005, maxScale=20;
+let expandFrame=0, expandTime=null, edgeEnteredAt=null, dragBeyondEdge=false;
+function applyCamera(){
+    scene.setAttribute('transform',`translate(${anchor.x} ${anchor.y}) scale(${zoom}) translate(${-anchor.x} ${-anchor.y}) translate(${camera.x} ${camera.y}) scale(${camera.scale})`);
+    // Keep vertices and lines legible at very small permanent scales.
+    const visual=Math.max(0.55,Math.min(1,camera.scale));
+    svg.style.setProperty('--vertex-radius',`${5.5*visual/camera.scale}px`);
+    svg.style.setProperty('--edge-width',`${1.6*visual/camera.scale}px`);
+}
+function resetCamera(){camera={scale:1,x:0,y:0};applyCamera()}
+function fitGraph(){
+    if(!vertices.length||!W||!H)return;
+    const b=bounds(vertices), pad=Math.min(fitPadding,W/4,H/4);
+    const scale=Math.min(maxScale,(W-2*pad)/Math.max(b.maxX-b.minX,1e-9),(H-2*pad)/Math.max(b.maxY-b.minY,1e-9));
+    camera={scale,x:W/2-scale*(b.minX+b.maxX)/2,y:H/2-scale*(b.minY+b.maxY)/2};
+    applyCamera();updateHover();draw();
+}
+function bounds(points){let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;for(const p of points){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y)}return {minX,minY,maxX,maxY}}
+function screenPoint(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())}
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
+function stopExpansion(){if(expandFrame)cancelAnimationFrame(expandFrame);expandFrame=0;expandTime=null;edgeEnteredAt=null;dragBeyondEdge=false}
+function expansionNeeded(){
+    if(!drag||!cursor||zoom!==1||paused||!active||$('modal').open||camera.scale<=minScale)return false;
+    const p=screenPoint(cursor);
+    return dragBeyondEdge||p.x<=edgeZone||p.y<=edgeZone||p.x>=W-edgeZone||p.y>=H-edgeZone;
+}
+function expandTick(t){
+    expandFrame=0;if(!expansionNeeded()){stopExpansion();return}
+    if(edgeEnteredAt===null)edgeEnteredAt=t;
+    if(t-edgeEnteredAt<expansionDelay){expandFrame=requestAnimationFrame(expandTick);return}
+    // Start with a zero-length step so the first frame cannot jump.
+    const dt=expandTime===null?0:Math.max(0,Math.min(50,t-expandTime));expandTime=t;
+    const old=camera.scale,next=Math.max(minScale,old*Math.exp(-dt/1500));
+    const ratio=next/old;
+    // Mirror the pointer across the board center; keep the opposite point fixed.
+    const p=screenPoint(cursor), pivotX=W-clamp(p.x,0,W), pivotY=H-clamp(p.y,0,H);
+    camera={scale:next,x:pivotX+(camera.x-pivotX)*ratio,y:pivotY+(camera.y-pivotY)*ratio};
+    applyCamera();moveDrag(point(cursor));draw();
+    if(expansionNeeded())expandFrame=requestAnimationFrame(expandTick);else stopExpansion();
+}
+function scheduleExpansion(){if(expansionNeeded()){if(!expandFrame)expandFrame=requestAnimationFrame(expandTick)}else stopExpansion()}
+
 const scene=$('scene');
 function circleLayout(){const r=Math.max(0,Math.min(W,H)/2-20);vertices.forEach((v,i)=>{const a=i*2*Math.PI/vertices.length;v.x=W/2+r*Math.cos(a);v.y=H/2+r*Math.sin(a);});}
-function resizeBoard(){const r=svg.getBoundingClientRect();const w=r.width,h=r.height;if(w<=2*margin||h<=2*margin|| (w===W&&h===H))return; if(W&&H){for(const v of vertices){v.x=margin+(v.x-margin)*(w-2*margin)/(W-2*margin);v.y=margin+(v.y-margin)*(h-2*margin)/(H-2*margin);}} setZoom(false);spaceHeld=false;cursor=null;if(drag){const id=drag.id;drag=null;if(svg.hasPointerCapture(id))svg.releasePointerCapture(id);}hover=-1;clearGlow();W=w;H=h;if(pristine)circleLayout();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);draw();}
+function resizeBoard(){const r=svg.getBoundingClientRect(),w=r.width,h=r.height;if(w<=2*margin||h<=2*margin||(w===W&&h===H))return;stopExpansion();if(drag){const id=drag.id;drag=null;if(svg.hasPointerCapture(id))svg.releasePointerCapture(id)}cursor=null;hover=-1;resetZoom();clearGlow();W=w;H=h;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);if(pristine){resetCamera();circleLayout()}else fitGraph();draw();}
 const progressKey='uncross-progress';
 function loadProgress(){try{const p=JSON.parse(localStorage.getItem(progressKey));if(p&&Number.isSafeInteger(p.level)&&p.level>=1&&Number.isFinite(p.score)&&p.score>=0)return p}catch{}return {level:0,score:0}}
 let progress=loadProgress();
@@ -73,10 +118,10 @@ function syncClock(){
     $('board-wrap').classList.toggle('paused',paused&&active);
     $('pause-cover').hidden=!(paused&&active);
     $('pause').textContent=paused?'Resume':'Pause';
-    $('pause').disabled=!active;
+    $('pause').disabled=!active;$('fit').disabled=!active||paused;
     $('shuffle').disabled=!active||paused;
 }
-function pauseGame(){if(!active)return;paused=true;stopClock();if(drag){const id=drag.id;drag=null;if(svg.hasPointerCapture(id))svg.releasePointerCapture(id)}clearGlow();hover=-1;resetZoom();cursor=null;svg.style.cursor='default';draw();syncClock()}
+function pauseGame(){if(!active)return;stopExpansion();paused=true;stopClock();if(drag){const id=drag.id;drag=null;if(svg.hasPointerCapture(id))svg.releasePointerCapture(id)}clearGlow();hover=-1;resetZoom();cursor=null;svg.style.cursor='default';draw();syncClock()}
 function resumeGame(){if(!active||document.hidden||!document.hasFocus()||$('modal').open)return;paused=false;syncClock()}
 function togglePause(){if(paused)resumeGame();else pauseGame()}
 function activity(){if(runningSince===null)return;const now=performance.now();if(now-lastActivity>=idleLimit){pauseGame();return}lastActivity=now;scheduleIdle()}
@@ -85,7 +130,7 @@ window.addEventListener('blur',()=>{if(active)pauseGame();else syncClock()});
 window.addEventListener('focus',syncClock);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)pauseGame();else syncClock()});
 window.addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!$('modal').open&&!e.target.matches?.('input,textarea,select,[contenteditable=true]')){e.preventDefault();togglePause()}});
-$('pause').onclick=togglePause;$('resume').onclick=resumeGame;
+$('fit').onclick=()=>{if(active&&!paused&&!drag){resetZoom();fitGraph()}};$('pause').onclick=togglePause;$('resume').onclick=resumeGame;
 $('modal').addEventListener('close',syncClock);
 let afterglow=-1,glowTimer=0,glowEdges=[],glowNodes=[],glowGroups=[],glowFading=false;
 // The release highlight and live hover are independent; live hover wins on shared elements.
@@ -125,7 +170,7 @@ function segment(a,b){return {x:a.x,y:a.y,dx:b.x-a.x,dy:b.y-a.y}}
 function crosses(a,b,c,d){const p=segment(a,b),q=segment(c,d),t=intercept(p,q),u=intercept(q,p);return t>=0&&t<=1&&u>=0&&u<=1}
 function graph(n){let lines, pairs, ids; do {lines=Array.from({length:n},()=>({x:rand(1024)-512,y:rand(1024)-512,dx:rand(1024)-512,dy:rand(1024)-512}));pairs=[];ids=new Map();for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){ids.set(i+','+j,pairs.length);pairs.push([i,j]);}}while(pairs.some(([i,j])=>!Number.isFinite(intercept(lines[i],lines[j]))));const result=[];for(let i=0;i<n;i++){const order=lines.map((l,j)=>({j,t:intercept(l,lines[i])})).filter(v=>v.j!==i).sort((a,b)=>a.t-b.t);const id=j=>ids.get(Math.min(i,j)+','+Math.max(i,j));for(let k=1;k<order.length;k++)result.push([id(order[k-1].j),id(order[k].j)]);}return {count:pairs.length,result};}
 function el(tag,attrs,parent){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e;}
-function init(){clearGlow();const g=graph(level+3);vertices=Array.from({length:g.count},()=>({x:0,y:0}));pristine=true;circleLayout();edges=g.result;active=true;drag=null;hover=-1;stopClock();elapsed=0;paused=document.hidden||!document.hasFocus();$('edges').replaceChildren();$('nodes').replaceChildren();edges.forEach(e=>e.el=el('line',{},$('edges')));vertices.forEach((v,i)=>{v.el=el('circle',{r:5.5,'data-index':i},$('nodes'));});draw();stats();syncClock();}
+function init(){stopExpansion();resetZoom();resetCamera();clearGlow();const g=graph(level+3);vertices=Array.from({length:g.count},()=>({x:0,y:0}));pristine=true;circleLayout();edges=g.result;active=true;drag=null;hover=-1;stopClock();elapsed=0;paused=document.hidden||!document.hasFocus();$('edges').replaceChildren();$('nodes').replaceChildren();edges.forEach(e=>e.el=el('line',{},$('edges')));vertices.forEach((v,i)=>{v.el=el('circle',{r:5.5,'data-index':i},$('nodes'));});draw();stats();syncClock();}
 function stats(){$('stats').textContent=`Level: ${level}\nScore: ${score}`}
 function draw(){
     const target=drag?.i??hover;
@@ -137,14 +182,29 @@ function draw(){
 }
 function solved(){for(let i=0;i<edges.length;i++){const [a,b]=edges[i];for(let j=i+1;j<edges.length;j++){const [c,d]=edges[j];if(a===c||a===d||b===c||b===d)continue;if(crosses(vertices[a],vertices[b],vertices[c],vertices[d]))return false;}}return true;}
 function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(scene.getScreenCTM().inverse())}
-function nearest(p){let index=-1,best=hitRadius*hitRadius;for(let i=0;i<vertices.length;i++){const v=vertices[i],d=(v.x-p.x)**2+(v.y-p.y)**2;if(d<=best){best=d;index=i}}return index}
+function nearest(p){let index=-1,best=(hitRadius/camera.scale)**2;for(let i=0;i<vertices.length;i++){const v=vertices[i],d=(v.x-p.x)**2+(v.y-p.y)**2;if(d<=best){best=d;index=i}}return index}
 // Negative targets below -1 identify edges; nonnegative targets identify nodes.
-function nearestTarget(p){const node=nearest(p);if(node>=0)return node;let best=(edgeHitRadius/zoom)**2,target=-1;for(let i=0;i<edges.length;i++){const [a,b]=edges[i],v=vertices[a],w=vertices[b],dx=w.x-v.x,dy=w.y-v.y,len=dx*dx+dy*dy;if(!len)continue;const t=Math.max(0,Math.min(1,((p.x-v.x)*dx+(p.y-v.y)*dy)/len));const d=(p.x-v.x-t*dx)**2+(p.y-v.y-t*dy)**2;if(d<=best){best=d;target=-i-2}}return target}
+function nearestTarget(p){const node=nearest(p);if(node>=0)return node;let best=(edgeHitRadius/(zoom*camera.scale))**2,target=-1;for(let i=0;i<edges.length;i++){const [a,b]=edges[i],v=vertices[a],w=vertices[b],dx=w.x-v.x,dy=w.y-v.y,len=dx*dx+dy*dy;if(!len)continue;const t=Math.max(0,Math.min(1,((p.x-v.x)*dx+(p.y-v.y)*dy)/len));const d=(p.x-v.x-t*dx)**2+(p.y-v.y-t*dy)**2;if(d<=best){best=d;target=-i-2}}return target}
 function resetDragAnchor(p){drag.origin=p;drag.positions=drag.indices.map(i=>({x:vertices[i].x,y:vertices[i].y}))}
-function moveDrag(p){const {origin,positions,indices}=drag;let dx=p.x-origin.x,dy=p.y-origin.y;dx=Math.max(margin-Math.min(...positions.map(v=>v.x)),Math.min(W-margin-Math.max(...positions.map(v=>v.x)),dx));dy=Math.max(margin-Math.min(...positions.map(v=>v.y)),Math.min(H-margin-Math.max(...positions.map(v=>v.y)),dy));indices.forEach((i,j)=>{vertices[i].x=positions[j].x+dx;vertices[i].y=positions[j].y+dy})}
+function moveDrag(p){
+    // Clamp the pointer to the visible area, not the world coordinates.
+    // Preserve the displacement of both endpoints of a dragged edge.
+    const q=screenPoint(cursor);
+    q.x=clamp(q.x,margin,W-margin);q.y=clamp(q.y,margin,H-margin);
+    p=new DOMPoint(((q.x-anchor.x)/zoom+anchor.x-camera.x)/camera.scale,((q.y-anchor.y)/zoom+anchor.y-camera.y)/camera.scale);
+    const {origin,positions,indices}=drag;let dx=p.x-origin.x,dy=p.y-origin.y;
+    // Keep both endpoints visible while waiting for expansion; detect the
+    // requested movement beyond the boundary before clamping it.
+    const b=bounds(positions),left=(margin-camera.x)/camera.scale,right=(W-margin-camera.x)/camera.scale,top=(margin-camera.y)/camera.scale,bottom=(H-margin-camera.y)/camera.scale;
+    const minDx=Math.min(0,left-b.minX),maxDx=Math.max(0,right-b.maxX),minDy=Math.min(0,top-b.minY),maxDy=Math.max(0,bottom-b.maxY);
+    dragBeyondEdge=zoom===1&&(dx<minDx||dx>maxDx||dy<minDy||dy>maxDy);
+    dx=clamp(dx,minDx,maxDx);dy=clamp(dy,minDy,maxDy);
+    indices.forEach((i,j)=>{vertices[i].x=positions[j].x+dx;vertices[i].y=positions[j].y+dy});
+}
 function updateHover(){if(drag||!active||paused||$('modal').open||!cursor)return;const i=nearestTarget(point(cursor));if(i!==hover){hover=i;syncGlow(i);draw()}svg.style.cursor='default'}
-function setZoom(on){const next=on?zoomFactor:1;if(next===zoom)return;if(on){if(!cursor)return;anchor=new DOMPoint(cursor.clientX,cursor.clientY).matrixTransform(svg.getScreenCTM().inverse())}zoom=next;scene.setAttribute('transform',`translate(${anchor.x} ${anchor.y}) scale(${zoom}) translate(${-anchor.x} ${-anchor.y})`);if(drag&&cursor){resetDragAnchor(point(cursor))}updateHover()}
+function setZoom(on){const next=on?zoomFactor:1;if(next===zoom)return;if(on){if(!cursor)return;anchor=new DOMPoint(cursor.clientX,cursor.clientY).matrixTransform(svg.getScreenCTM().inverse())}zoom=next;stopExpansion();applyCamera();if(drag&&cursor){resetDragAnchor(point(cursor));scheduleExpansion()}updateHover()}
 window.addEventListener('keydown',e=>{if(e.code!=='Space'||e.altKey||e.ctrlKey||e.metaKey||$('modal').open||!active||paused||!cursor)return;if(e.target.matches?.('input,textarea,select,[contenteditable=true]'))return;e.preventDefault();if(!spaceHeld){spaceHeld=true;setZoom(true)}});
+window.addEventListener('keydown',e=>{if(e.code==='KeyZ'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!$('modal').open&&active&&!paused&&!drag&&!e.target.matches?.('input,textarea,select,[contenteditable=true]')){e.preventDefault();resetZoom();fitGraph()}});
 window.addEventListener('keyup',e=>{if(e.code==='Space'&&spaceHeld){e.preventDefault();spaceHeld=false;setZoom(false)}});
 function resetZoom(){spaceHeld=false;setZoom(false)}
 window.addEventListener('blur',resetZoom);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetZoom()});
@@ -152,10 +212,11 @@ function remember(e){cursor={clientX:e.clientX,clientY:e.clientY}}
 svg.addEventListener('pointerenter',e=>{remember(e);updateHover()});
 svg.addEventListener('pointerleave',()=>{if(!drag){cursor=null;hover=-1;syncGlow(-1);svg.style.cursor='default';draw();resetZoom()}});
 svg.addEventListener('pointerdown',e=>{if(!active||paused||drag||e.button!==0)return;remember(e);const p=point(e),i=nearestTarget(p);if(i===-1)return;e.preventDefault();drag={i,id:e.pointerId,indices:i>=0?[i]:edges[-i-2].slice()};resetDragAnchor(p);syncGlow(i);svg.setPointerCapture(e.pointerId);svg.style.cursor='default';draw()});
-svg.addEventListener('pointermove',e=>{if(paused||!active)return;if(drag&&drag.id!==e.pointerId)return;remember(e);if(!drag){updateHover();return}pristine=false;moveDrag(point(e));draw()});
+svg.addEventListener('pointermove',e=>{if(paused||!active)return;if(drag&&drag.id!==e.pointerId)return;remember(e);if(!drag){updateHover();return}pristine=false;moveDrag(point(e));draw();scheduleExpansion()});
 function release(e){
     if(drag?.id!==e.pointerId)return;
-    const i=drag.i;drag=null;hover=-1;
+    stopExpansion();const i=drag.i;drag=null;hover=-1;cursor=null;
+    if(zoom===1){const b=bounds(vertices),eps=1e-6;if(b.minX*camera.scale+camera.x<margin-eps||b.minY*camera.scale+camera.y<margin-eps||b.maxX*camera.scale+camera.x>W-margin+eps||b.maxY*camera.scale+camera.y>H-margin+eps)fitGraph()}
     const r=svg.getBoundingClientRect();
     const canHover=e.type==='pointerup'&&e.pointerType!=='touch'&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
     if(canHover){remember(e);hover=nearestTarget(point(cursor))}else{cursor=null;resetZoom()}
@@ -164,13 +225,15 @@ function release(e){
     if(e.type==='pointerup'&&solved())complete();
 }
 svg.addEventListener('pointerup',release);svg.addEventListener('pointercancel',release);svg.addEventListener('lostpointercapture',release);
-function modal(title,body,label,fn,cancel){stopClock();resetZoom();clearGlow();hover=-1;cursor=null;draw();$('heading').textContent=title;$('details').textContent=body;$('continue').textContent=label;$('cancel').hidden=!cancel;$('continue').onclick=()=>{$('modal').close();fn()};$('cancel').onclick=()=>{$('modal').close()};$('modal').showModal();syncClock()}
+function modal(title,body,label,fn,cancel){stopExpansion();stopClock();resetZoom();clearGlow();hover=-1;cursor=null;draw();$('heading').textContent=title;$('details').textContent=body;$('continue').textContent=label;$('cancel').hidden=!cancel;$('continue').onclick=()=>{$('modal').close();fn()};$('cancel').onclick=()=>{$('modal').close()};$('modal').showModal();syncClock()}
+
 $('about').onclick=()=>{
     modal('Uncross the Lines','','Close',()=>{});
     const info=document.createElement('div');info.className='about-info';
-    info.innerHTML='<p>A modern HTML5 adaptation of Planarity (2005).</p><p>Original game by John Tantalo<br>Original concept by Mary Radcliffe</p><p><a href="https://planarity.net/" target="_blank" rel="noopener noreferrer">planarity.net</a><br><a href="https://github.com/evvadim/uncross-the-lines" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></p><p class="muted">Version 1.0.2 · 2026<br>Adapted with permission from the original developer.<br>Reimplemented using HTML5, JavaScript and SVG.<br>Released under the MIT License.<br>Not affiliated with the original authors.</p>';
+    info.innerHTML='<p>A modern HTML5 adaptation of Planarity (2005).</p><p>Original game by John Tantalo<br>Original concept by Mary Radcliffe</p><p><a href="https://planarity.net/" target="_blank" rel="noopener noreferrer">planarity.net</a><br><a href="https://github.com/evvadim/uncross-the-lines" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></p><p class="muted">Version 1.2.0 · 2026<br>Adapted with permission from the original developer.<br>Reimplemented using HTML5, JavaScript and SVG.<br>Released under the MIT License.<br>Not affiliated with the original authors.</p>';
     $('details').append(info);
+
 };
 function complete(){stopClock();active=false;const sec=Math.floor(elapsed/1000),bonus=Math.max(0,100*2**(level-1)-sec);score+=bonus;progress={level,score};saveProgress();stats();modal(`Level ${level} completed.`,`Elapsed time: ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} · Bonus: ${bonus} · Score: ${score}`,'Next Level',()=>{level++;init()})}
-$('modal').addEventListener('cancel',e=>e.preventDefault());$('shuffle').onclick=()=>{if(!active||paused)return;clearGlow();hover=-1;pristine=false;vertices.forEach(v=>{v.x=6+rand(W-12);v.y=6+rand(H-12)});draw()};function best(){try{return +(localStorage.getItem('uncross-best')||0)}catch{return 0}}$('records').onclick=()=>modal('High Scores',`Local best: ${Math.max(best(),score)}`,'Close',()=>{});$('quit').onclick=()=>modal('Quit game?',`Score: ${score}`,'Restart Level',()=>{try{localStorage.setItem('uncross-best',Math.max(best(),score))}catch{}level=progress.level+1;score=progress.score;init()},true);$('reset').onclick=()=>modal('Reset progress?','Start again at level 1. High scores will be kept.','Reset',()=>{try{localStorage.setItem('uncross-best',Math.max(best(),score));localStorage.removeItem(progressKey)}catch{}progress={level:0,score:0};level=1;score=0;init()},true);resizeBoard();init();new ResizeObserver(resizeBoard).observe(svg);
+$('modal').addEventListener('cancel',e=>e.preventDefault());$('shuffle').onclick=()=>{if(!active||paused)return;stopExpansion();resetZoom();resetCamera();clearGlow();hover=-1;pristine=false;vertices.forEach(v=>{v.x=6+rand(W-12);v.y=6+rand(H-12)});draw()};function best(){try{return +(localStorage.getItem('uncross-best')||0)}catch{return 0}}$('records').onclick=()=>modal('High Scores',`Local best: ${Math.max(best(),score)}`,'Close',()=>{});$('quit').onclick=()=>modal('Quit game?',`Score: ${score}`,'Restart Level',()=>{try{localStorage.setItem('uncross-best',Math.max(best(),score))}catch{}level=progress.level+1;score=progress.score;init()},true);$('reset').onclick=()=>modal('Reset progress?','Start again at level 1. High scores will be kept.','Reset',()=>{try{localStorage.setItem('uncross-best',Math.max(best(),score));localStorage.removeItem(progressKey)}catch{}progress={level:0,score:0};level=1;score=0;init()},true);resizeBoard();init();new ResizeObserver(resizeBoard).observe(svg);
 </script></html>
